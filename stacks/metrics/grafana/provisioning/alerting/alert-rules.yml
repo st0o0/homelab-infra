@@ -1007,7 +1007,7 @@ groups:
               conditions:
                 - evaluator:
                     type: gt
-                    params: [300]
+                    params: [180]
                   operator:
                     type: and
                   query:
