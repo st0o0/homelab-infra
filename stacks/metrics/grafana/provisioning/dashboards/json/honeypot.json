@@ -1,6 +1,7 @@
 {
   "uid": "honeypot",
   "title": "Honeypot",
+  "description": "Honeypot trap activity, captured credentials, CrowdSec alert pipeline, and shunned sources.",
   "tags": [
     "honeypot",
     "ran",

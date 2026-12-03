@@ -1,6 +1,7 @@
 {
   "uid": "proxy",
   "title": "Proxy",
+  "description": "Caddy reverse proxy traffic, WireGuard tunnel health, CrowdSec WAF decisions, and honeypot integration.",
   "tags": [
     "proxy",
     "caddy",
