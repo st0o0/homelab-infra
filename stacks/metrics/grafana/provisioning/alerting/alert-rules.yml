@@ -1459,6 +1459,48 @@ groups:
                     type: last
               refId: C
 
+      - uid: forseti-reconcile-drift
+        title: ForsetiReconcileDrift
+        condition: C
+        for: 15m
+        keep_firing_for: 0m
+        is_paused: false
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: "Forseti reconcile drift on {{ $labels.target }} ({{ $labels.type }}): {{ printf \"%.0f\" $values.A.Value }} entries out of sync"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: victoriametrics
+            model:
+              expr: forseti_reconcile_drift > 0
+              instant: true
+              refId: A
+          - refId: C
+            relativeTimeRange:
+              from: 0
+              to: 0
+            datasourceUid: "-100"
+            model:
+              type: threshold
+              expression: "A"
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
+                  operator:
+                    type: and
+                  query:
+                    params: [A]
+                  reducer:
+                    type: last
+              refId: C
+
   - orgId: 1
     name: proxmox-disks
     folder: Homelab Alerts
