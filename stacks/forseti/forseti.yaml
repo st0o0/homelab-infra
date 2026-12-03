@@ -66,13 +66,13 @@ adlists:
   - url: https://phishing.army/download/phishing_army_blocklist_extended.txt
     comment: "[forseti] Phishing Army"
     groups: [default]
-  - url: https://threatfox.abuse.ch/downloads/hostfile/
+  - url: https://threatfox.abuse.ch/downloads/domainlist/
     comment: "[forseti] ThreatFox abuse.ch"
     groups: [default]
   - url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake-onlydomains.txt
     comment: "[forseti] HaGeZi Fake"
     groups: [default]
-  - url: https://urlhaus.abuse.ch/downloads/hostfile/
+  - url: https://urlhaus.abuse.ch/downloads/text_online/
     comment: "[forseti] URLhaus"
     groups: [default]
   - url: https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareHosts.txt
@@ -123,9 +123,10 @@ allow:
   - domain: udates2.signal.org
   - domain: textsecure-secure.whispersystems.org
 
-  # Social
-  - domain: www.facebook.com
-  - domain: x.com
+  # Microsoft login
+  - domain: login.live.com
+  - domain: login.microsoftonline.com
+  - domain: account.live.com
 
   # Misc
   - domain: ec-ns.sascdn.com
@@ -149,7 +150,6 @@ settings:
   dns:
     upstream:
       - "9.9.9.9"
-      - "149.112.112.112"
       - "1.1.1.2"
       - "1.0.0.2"
     dnssec: true
