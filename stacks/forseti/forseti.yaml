@@ -146,7 +146,7 @@ settings:
       - "9.9.9.9"
       - "1.1.1.2"
       - "1.0.0.2"
-    dnssec: true
+    dnssec: false
     bogus_priv: true
     cname_deep_inspect: true
     listening_mode: all
