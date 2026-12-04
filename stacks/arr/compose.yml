@@ -254,7 +254,7 @@ services:
 
   youtarr:
     <<: *common
-    image: dialmaster/youtarr:v1.97.0@sha256:d32f9f2e5662232e6a2412105152b970d07ac13460f9f892ef55977dae368187
+    image: dialmaster/youtarr:v1.97.2@sha256:6467cdd6cfb186a539d2c103bc3c0ab7001550af99319dbca904af2cab5954c5
     container_name: youtarr
     depends_on:
       youtarr-db:
