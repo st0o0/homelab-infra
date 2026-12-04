@@ -122,6 +122,10 @@ allow:
   - domain: login.microsoftonline.com
   - domain: account.live.com
 
+  # Job portals
+  - domain: stepstone.de
+  - domain: www.stepstone.de
+
   # Misc
   - domain: ec-ns.sascdn.com
   - domain: nsl.pi-hole.net
