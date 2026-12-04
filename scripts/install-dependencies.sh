@@ -76,7 +76,7 @@ rm /tmp/age.tar.gz
 
 echo "==> Installing glow (terminal markdown reader)..."
 # renovate: datasource=github-releases depName=charmbracelet/glow extractVersion=^v(?<version>.+)$
-GLOW_VERSION="3.0.0"
+GLOW_VERSION="3.1.0"
 curl -fsSL "https://github.com/charmbracelet/glow/releases/download/v${GLOW_VERSION}/glow_${GLOW_VERSION}_Linux_x86_64.tar.gz" \
     | sudo tar -xz -C /usr/local/bin/ --strip-components=1 "glow_${GLOW_VERSION}_Linux_x86_64/glow"
 
