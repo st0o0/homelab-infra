@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   forseti:
-    image: ghcr.io/st0o0/forseti:0.2.1@sha256:26eb4d65adc54b6dd9d5b1051eb679e61560ad47b9700256bd8e554199052616
+    image: ghcr.io/st0o0/forseti:0.2.2@sha256:4fc31b7047a0b439405afe3a41515df33eae0b42d45ac8bdfc38fd63b4ab75ae
     container_name: forseti
     restart: unless-stopped
     logging: *default-logging
