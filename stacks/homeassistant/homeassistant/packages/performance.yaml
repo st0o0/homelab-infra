@@ -27,8 +27,6 @@ recorder:
       # Sun/time
       - "sensor.sun_*"
       # Shelly 3EM detail sensors (high frequency, low value)
-      - "sensor.strom_phase_*_apparent_power"
-      - "sensor.strom_phase_*_reactive_power"
       - "sensor.strom_phase_*_power_factor"
       - "sensor.strom_total_apparent_power"
       # NINA warning slots (almost always unavailable)
