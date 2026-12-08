@@ -21,6 +21,8 @@ services:
       - FORSETI_PIZERO_PORT=${FORSETI_PIZERO_PORT:-80}
       - FORSETI_PIZERO_PASSWORD=${FORSETI_PIZERO_PASSWORD:?FORSETI_PIZERO_PASSWORD is required}
       - TZ=${TZ:-Europe/Berlin}
+      # bump to force recreate on config changes
+      - CONFIG_VERSION=1
     volumes:
       - ./forseti.yaml:/etc/forseti/forseti.yaml:ro
       - ./overrides:/etc/forseti/overrides:ro
