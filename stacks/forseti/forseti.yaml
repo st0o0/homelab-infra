@@ -123,8 +123,8 @@ allow:
   - domain: account.live.com
 
   # Job portals
-  - domain: stepstone.de
-  - domain: www.stepstone.de
+  - domain: (\.|^)stepstone\.de$
+    kind: regex
 
   # Misc
   - domain: ec-ns.sascdn.com
