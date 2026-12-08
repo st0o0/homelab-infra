@@ -83,9 +83,6 @@ adlists:
   - url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass-onlydomains.txt
     comment: "[forseti] HaGeZi DoH Bypass"
     groups: [default]
-  - url: https://raw.githubusercontent.com/autinerd/anti-axelspringer-hosts/master/axelspringer-hosts
-    comment: "[forseti] anti-axelspringer"
-    groups: [default]
   - url: https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV.txt
     comment: "[forseti] Perflyst SmartTV"
     groups: [default]
@@ -98,6 +95,55 @@ adlists:
   - url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.apple-onlydomains.txt
     comment: "[forseti] HaGeZi Native Apple"
     groups: [default]
+
+# ── Denylist ──────────────────────────────────────────────────────────────
+
+deny:
+  # Axel Springer -- replaces anti-axelspringer adlist for allowlist compatibility
+  - domain: (\.|^)bild(plus)?\.de$
+    kind: regex
+  - domain: (\.|^)(auto|computer|sport|test)bild\.de$
+    kind: regex
+  - domain: (\.|^)welt\.de$
+    kind: regex
+  - domain: (\.|^)axelspringer\.(de|com|net|eu|org|pl)$
+    kind: regex
+  - domain: (\.|^)businessinsider\.(de|com)$
+    kind: regex
+  - domain: (\.|^)upday\.com$
+    kind: regex
+  - domain: (\.|^)idealo\.(de|at|com|fr|it|es|net)$
+    kind: regex
+  - domain: (\.|^)immowelt\.de$
+    kind: regex
+  - domain: (\.|^)immonet\.de$
+    kind: regex
+  - domain: (\.|^)transfermarkt\.(de|com|at|ch|co\.uk)$
+    kind: regex
+  - domain: (\.|^)finanzen\.(net|ch)$
+    kind: regex
+  - domain: (\.|^)mediaimpact\.de$
+    kind: regex
+  - domain: (\.|^)bonial\.(de|com|fr)$
+    kind: regex
+  - domain: (\.|^)ladenzeile\.de$
+    kind: regex
+  - domain: (\.|^)meinestadt\.de$
+    kind: regex
+  - domain: (\.|^)kaufda\.de$
+    kind: regex
+  - domain: (\.|^)rollingstone\.de$
+    kind: regex
+  - domain: (\.|^)musikexpress\.de$
+    kind: regex
+  - domain: (\.|^)metal-hammer\.de$
+    kind: regex
+  - domain: (\.|^)politico\.(com|eu)$
+    kind: regex
+  - domain: (\.|^)emarketer\.com$
+    kind: regex
+  - domain: (\.|^)bz-berlin\.de$
+    kind: regex
 
 # ── Allowlist ──────────────────────────────────────────────────────────────
 
@@ -121,10 +167,6 @@ allow:
   - domain: login.live.com
   - domain: login.microsoftonline.com
   - domain: account.live.com
-
-  # Job portals
-  - domain: (\.|^)stepstone\.de$
-    kind: regex
 
   # Misc
   - domain: ec-ns.sascdn.com
