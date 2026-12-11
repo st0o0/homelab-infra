@@ -111,7 +111,7 @@ services:
           memory: 128M
 
   gotenberg:
-    image: gotenberg/gotenberg:9.12.0@sha256:4b354543810edcedfd903752cd72b8d4697006646fffa913b20cd416a18e6913
+    image: gotenberg/gotenberg:9.13.0@sha256:d41556bb4d9ce830b986522c675a535ef59b61eb384b54fdad88ff27f3631808
     container_name: gotenberg
     restart: unless-stopped
     logging: *default-logging
