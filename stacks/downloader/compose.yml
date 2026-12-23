@@ -98,7 +98,7 @@ services:
           memory: 32M
 
   firefox:
-    image: ghcr.io/jlesage/firefox:v26.11.3@sha256:c1f2a060722946329871aa2811bd0a56a97de3d5ea149089dd5a823f0800ce65
+    image: ghcr.io/jlesage/firefox:v26.12.2@sha256:1a9120b786a1c03521d91fa5977543947a33abe7c03462e40de6f320864610e9
     container_name: firefox
     restart: unless-stopped
     logging: *default-logging
