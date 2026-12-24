@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   mjolnir:
-    image: ghcr.io/st0o0/mjolnir:0.1.4@sha256:f1eaf559269bd1619b7f0862cd78ab3a13e5c933e5777dfedcc54af84f3905ea
+    image: ghcr.io/st0o0/mjolnir:0.1.5@sha256:ade93c11fa7b2f69b0537623f0372a4a13d86c97034f56fa00e6230b6fb56690
     container_name: mjolnir
     restart: unless-stopped
     logging: *default-logging
