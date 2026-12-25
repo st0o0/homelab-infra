@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   databasus:
-    image: databasus/databasus:v3.84.0@sha256:9dc74c4fa257a14681f3e680a78b8886b4fdd77882f298fd7caa01763470eecb
+    image: databasus/databasus:v3.85.0@sha256:ea97b5a4a2a34acac5b971523cdeea829dd175353c6bfe6abddf831faaf8a47d
     container_name: databasus
     restart: unless-stopped
     logging: *default-logging
