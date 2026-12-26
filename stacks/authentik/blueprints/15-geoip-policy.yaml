@@ -56,3 +56,66 @@ entries:
       negate: false
       enabled: true
       timeout: 30
+
+  # Bind geo-deny to passwordless authentication flow
+  - model: authentik_flows.flowstagebinding
+    id: geo-deny-passwordless
+    identifiers:
+      target: !Find [authentik_flows.flow, [slug, passwordless-authentication]]
+      order: -10
+    attrs:
+      stage: !KeyOf geo-deny-stage
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf geo-deny-passwordless
+      order: 0
+    attrs:
+      policy: !KeyOf geo-policy
+      negate: false
+      enabled: true
+      timeout: 30
+
+  # Bind geo-deny to password recovery flow
+  - model: authentik_flows.flowstagebinding
+    id: geo-deny-recovery
+    identifiers:
+      target: !Find [authentik_flows.flow, [slug, password-recovery]]
+      order: -10
+    attrs:
+      stage: !KeyOf geo-deny-stage
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf geo-deny-recovery
+      order: 0
+    attrs:
+      policy: !KeyOf geo-policy
+      negate: false
+      enabled: true
+      timeout: 30
+
+  # Bind geo-deny to enrollment invite flow
+  - model: authentik_flows.flowstagebinding
+    id: geo-deny-enrollment
+    identifiers:
+      target: !Find [authentik_flows.flow, [slug, invite]]
+      order: -10
+    attrs:
+      stage: !KeyOf geo-deny-stage
+      evaluate_on_plan: true
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf geo-deny-enrollment
+      order: 0
+    attrs:
+      policy: !KeyOf geo-policy
+      negate: false
+      enabled: true
+      timeout: 30
