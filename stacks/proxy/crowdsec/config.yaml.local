@@ -1,6 +1,6 @@
 api:
   server:
-    listen_uri: 0.0.0.0:8180
+    listen_uri: 127.0.0.1:8180
 
 db_config:
   # without WAL every write locks the whole database, and LAPI stalls during the 2-hourly community blocklist pull
@@ -15,7 +15,7 @@ db_config:
 prometheus:
   enabled: true
   level: full
-  listen_addr: 0.0.0.0
+  listen_addr: 127.0.0.1
   listen_port: 6060
 
 plugin_config:
