@@ -74,6 +74,62 @@ CADDY_TARGET_FILESTATION=[[FeelsPrivateMan_caddy_target_filestation]]
 """
 
 [[stack.config.config_files]]
+path = "caddy/Caddyfile"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/authentik.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/audiobookshelf.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/filestation.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/health.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/honeypot.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/immich.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/jellyfin.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/mealie.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/seerr.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "caddy/sites/vaultwarden.caddy"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "crowdsec/scenarios/authentik.yaml"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "crowdsec/scenarios/appsec-repeat.yaml"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "crowdsec/scenarios/foreign-stack-probe.yaml"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
 path = "alloy/docker.alloy"
 requires = "Redeploy"
 
