@@ -2,6 +2,7 @@
 	order crowdsec first
 	order appsec after crowdsec
 	order rate_limit after appsec
+	order abort after rate_limit
 
 	crowdsec {
 		# 127.0.0.1, not localhost: LAPI registers a new bouncer whenever the source IP flips between ::1 and 127.0.0.1
