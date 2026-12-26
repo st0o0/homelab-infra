@@ -98,11 +98,12 @@
       ],
     },
     {
-      description: 'Digest-only rebuilds carry no functional change -- safe to automerge',
+      description: 'Digest-only rebuilds carry no functional change -- delay for supply-chain safety',
       matchUpdateTypes: [
         'digest',
       ],
       automerge: true,
+      minimumReleaseAge: '3 days',
     },
     {
       groupName: 'devcontainer-tooling',
