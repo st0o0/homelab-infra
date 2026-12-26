@@ -173,6 +173,8 @@ AUTHENTIK_PROVIDER_VAULTWARDEN_REDIRECT_URI=[[FeelsStrongMan_authentik_provider_
 AUTHENTIK_PROVIDER_VAULTWARDEN_EXTERNAL_HOST=[[FeelsStrongMan_authentik_provider_vaultwarden_external_host]]
 # Seerr
 AUTHENTIK_PROVIDER_SEERR_EXTERNAL_HOST=[[FeelsStrongMan_authentik_provider_seerr_external_host]]
+# File Station
+AUTHENTIK_PROVIDER_FILESTATION_EXTERNAL_HOST=[[FeelsStrongMan_authentik_provider_filestation_external_host]]
 """
 
 [[stack.config.config_files]]
@@ -261,6 +263,10 @@ requires = "Redeploy"
 
 [[stack.config.config_files]]
 path = "blueprints/30-app-vaultwarden.yaml"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "blueprints/30-app-filestation.yaml"
 requires = "Redeploy"
 
 [[stack.config.config_files]]
