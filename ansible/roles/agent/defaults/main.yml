@@ -11,7 +11,8 @@ agent_disable_terminals: false
 agent_disable_container_terminals: false
 
 # Bifrost
-agent_bifrost_image_tag: "0.2.0"
+agent_eir_image_tag: "0.1.3"
+agent_bifrost_image_tag: "0.2.2"
 bifrost_peer_allowed_ips: 10.13.13.0/24
 bifrost_peer_keepalive: 25
 bifrost_peer_preshared_key: ""

@@ -43,7 +43,7 @@ services:
           memory: 128M
 
   eir:
-    image: ghcr.io/st0o0/eir:latest
+    image: ghcr.io/st0o0/eir:{{ agent_eir_image_tag }}
     container_name: agent-eir
     restart: unless-stopped
     logging: *default-logging
