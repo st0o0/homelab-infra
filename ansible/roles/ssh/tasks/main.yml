@@ -202,9 +202,16 @@
     exclusive: "{{ ssh_exclusive }}"
     state: present
 
+- name: Remove old sshd hardening config
+  ansible.builtin.file:
+    path: /etc/ssh/sshd_config.d/99-ansible-hardening.conf
+    state: absent
+  become: true
+  notify: Restart sshd
+
 - name: Deploy sshd hardening config
   ansible.builtin.copy:
-    dest: /etc/ssh/sshd_config.d/99-ansible-hardening.conf
+    dest: /etc/ssh/sshd_config.d/00-ansible-hardening.conf
     content: |
       # Managed by Ansible -- do not edit manually.
       PermitRootLogin no
