@@ -2,8 +2,9 @@
 	import defaults
 	import log-service vaultwarden
 	import access-geo
-	@admin path /admin*
-	respond @admin 404
+	route /admin* {
+		respond 404
+	}
 	@identity path /identity/*
 	route @identity {
 		import ratelimit-strict vaultwarden_identity

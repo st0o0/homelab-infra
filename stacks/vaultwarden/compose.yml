@@ -15,7 +15,7 @@ services:
       - PUID=${PUID:-}
       - PGID=${PGID:-}
       - DOMAIN=${VW_DOMAIN:-}
-      - DISABLE_ADMIN_TOKEN=${VW_DISABLE_ADMIN_TOKEN:-true}
+      - DISABLE_ADMIN_TOKEN=${VW_DISABLE_ADMIN_TOKEN:-false}
       - SIGNUPS_ALLOWED=${VW_SIGNUPS_ALLOWED:-false}
       # DB
       - DATABASE_URL=${VW_DB_ENGINE:-postgresql}://${VW_DB_USER:?VW_DB_USER is required}:${VW_DB_PASS:?VW_DB_PASS is required}@${VW_DB_HOST:?VW_DB_HOST is required}:${VW_DB_PORT:-5432}/${VW_DB_NAME:?VW_DB_NAME is required}
