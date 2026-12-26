@@ -196,7 +196,7 @@ services:
           memory: 64M
 
   configarr:
-    image: ghcr.io/raydak-labs/configarr:1.44.2@sha256:34e9d7b1fed831a25de4d00b0e263d017bb02c50c4c021700b061b567cde137e
+    image: ghcr.io/raydak-labs/configarr:1.44.3@sha256:8ff095cda50c56c7b90f57710eef77ca8a5c948d46d9fbfec832b61c279415e8
     container_name: configarr
     restart: "no"
     logging: *default-logging
