@@ -2,8 +2,8 @@ FROM caddy:2.11.9-builder@sha256:409a9e515de42fb07fda78ac23b0c37f75d6a039858c399
 
 # caddy-ratelimit has no tag newer than v0.1.0 (2024); pinned to its current HEAD commit instead
 RUN xcaddy build \
-    --with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.15.0 \
-    --with github.com/hslatman/caddy-crowdsec-bouncer/appsec@v0.15.0 \
+    --with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.15.2 \
+    --with github.com/hslatman/caddy-crowdsec-bouncer/appsec@v0.15.2 \
     --with github.com/porech/caddy-maxmind-geolocation@v1.0.3 \
     --with github.com/mholt/caddy-ratelimit@5625512f24f6f59d6f64fb3aafe5eecff0b286db
 
