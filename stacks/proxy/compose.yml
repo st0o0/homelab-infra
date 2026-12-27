@@ -173,7 +173,7 @@ services:
       - /var/log/caddy:/var/log/caddy:ro
       - /var/log/crowdsec:/var/log/crowdsec
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8180/health"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8180/health"]
       interval: 30s
       timeout: 5s
       retries: 5
