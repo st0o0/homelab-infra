@@ -6,8 +6,5 @@
 	request_body {
 		max_size 50GB
 	}
-	route {
-		import authentik
-		import proxy {$CADDY_TARGET_FILESTATION}
-	}
+	import proxy {$CADDY_TARGET_FILESTATION}
 }
