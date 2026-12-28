@@ -7,7 +7,10 @@ tags = ["monitoring"]
 server = "FeelsCozyMan"
 project_name = "alloy-4"
 run_directory = "stacks/alloy"
-file_paths = ["compose.yml"]
+file_paths = [
+  "compose.yml",
+  "compose.override.vordr.yaml",
+]
 linked_repo = "homelab-infra"
 extra_args = ["--remove-orphans"]
 environment = """
@@ -90,6 +93,14 @@ requires = "Redeploy"
 [[stack.config.config_files]]
 path = "../../alloy/modules/ufw.alloy"
 requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "../../alloy/features/vordr.alloy"
+requires = "Redeploy"
+
+[stack.config.pre_deploy]
+path = "."
+command = "docker network create vordr-net 2>/dev/null || true"
 
 # --- Metrics for the homeassistant-1 stack below (enable together with it) ---
 # Uncomment once homeassistant-1 is deployed: adds file_paths entries
@@ -204,3 +215,22 @@ VW_SMTP_SECURITY=[[FeelsCozyMan_vaultwarden_smtp_security]]
 VW_PORT=3002
 VW_PATH_DATA=/docker/vaultwarden/data
 """
+
+[[stack]]
+name = "vordr-3"
+tags = ["security"]
+[stack.config]
+server = "FeelsCozyMan"
+project_name = "vordr-3"
+run_directory = "stacks/vordr"
+file_paths = ["compose.yml"]
+linked_repo = "homelab-infra"
+extra_args = ["--remove-orphans"]
+environment = """
+TZ=[[tz]]
+VORDR_TRIVY_SERVER_URL=[[trivy_server_url]]
+"""
+
+[stack.config.pre_deploy]
+path = "."
+command = "docker network create vordr-net 2>/dev/null || true"

@@ -98,6 +98,10 @@ path = "grafana/provisioning/dashboards/json/victoriametrics.json"
 requires = "Restart"
 
 [[stack.config.config_files]]
+path = "grafana/provisioning/dashboards/json/vordr.json"
+requires = "Restart"
+
+[[stack.config.config_files]]
 path = "grafana/provisioning/datasources/datasources.yml"
 requires = "Redeploy"
 
@@ -162,6 +166,7 @@ file_paths = [
   "compose.override.forseti.yaml",
   "compose.override.pve.yaml",
   "compose.override.speedtest.yaml",
+  "compose.override.vordr.yaml",
 ]
 linked_repo = "homelab-infra"
 extra_args = ["--remove-orphans"]
@@ -256,3 +261,31 @@ requires = "Redeploy"
 [[stack.config.config_files]]
 path = "../../alloy/features/speedtest.alloy"
 requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "../../alloy/features/vordr.alloy"
+requires = "Redeploy"
+
+[stack.config.pre_deploy]
+path = "."
+command = "for net in forseti-net vordr-net; do docker network create $net 2>/dev/null || true; done"
+
+[[stack]]
+name = "vordr-1"
+tags = ["security"]
+[stack.config]
+server = "FeelsAlertsMan"
+project_name = "vordr-1"
+run_directory = "stacks/vordr"
+file_paths = ["compose.yml", "compose.server.yml"]
+linked_repo = "homelab-infra"
+extra_args = ["--remove-orphans"]
+environment = """
+TZ=[[tz]]
+VORDR_TRIVY_SERVER_URL=http://trivy-server:4954
+TRIVY_SERVER_BIND=0.0.0.0
+"""
+
+[stack.config.pre_deploy]
+path = "."
+command = "docker network create vordr-net 2>/dev/null || true"

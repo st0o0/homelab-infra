@@ -11,6 +11,7 @@ file_paths = [
   "compose.yml",
   "compose.override.authentik.yaml",
   "compose.override.immich.yaml",
+  "compose.override.vordr.yaml",
 ]
 linked_repo = "homelab-infra"
 extra_args = ["--remove-orphans"]
@@ -100,9 +101,13 @@ requires = "Redeploy"
 path = "../../alloy/features/immich.alloy"
 requires = "Redeploy"
 
+[[stack.config.config_files]]
+path = "../../alloy/features/vordr.alloy"
+requires = "Redeploy"
+
 [stack.config.pre_deploy]
 path = "."
-command = "for net in authentik-net immich-net; do docker network create $net 2>/dev/null || true; done"
+command = "for net in authentik-net immich-net vordr-net; do docker network create $net 2>/dev/null || true; done"
 
 [[stack]]
 name = "authentik-1"
@@ -573,3 +578,22 @@ PAPERLESS_OIDC_CLIENT_SECRET=[[FeelsStrongMan_paperless_oidc_client_secret]]
 PAPERLESS_DISABLE_REGULAR_LOGIN=false
 PAPERLESS_REDIRECT_LOGIN_TO_SSO=false
 """
+
+[[stack]]
+name = "vordr-2"
+tags = ["security"]
+[stack.config]
+server = "FeelsStrongMan"
+project_name = "vordr-2"
+run_directory = "stacks/vordr"
+file_paths = ["compose.yml"]
+linked_repo = "homelab-infra"
+extra_args = ["--remove-orphans"]
+environment = """
+TZ=[[tz]]
+VORDR_TRIVY_SERVER_URL=[[trivy_server_url]]
+"""
+
+[stack.config.pre_deploy]
+path = "."
+command = "docker network create vordr-net 2>/dev/null || true"

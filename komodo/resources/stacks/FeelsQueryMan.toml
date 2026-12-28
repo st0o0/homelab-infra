@@ -125,6 +125,7 @@ run_directory = "stacks/alloy"
 file_paths = [
   "compose.yml",
   "compose.override.databases.yaml",
+  "compose.override.vordr.yaml",
 ]
 linked_repo = "homelab-infra"
 extra_args = ["--remove-orphans"]
@@ -215,3 +216,30 @@ requires = "Redeploy"
 [[stack.config.config_files]]
 path = "../../alloy/features/databases.alloy"
 requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "../../alloy/features/vordr.alloy"
+requires = "Redeploy"
+
+[stack.config.pre_deploy]
+path = "."
+command = "for net in db-net vordr-net; do docker network create $net 2>/dev/null || true; done"
+
+[[stack]]
+name = "vordr-4"
+tags = ["security"]
+[stack.config]
+server = "FeelsQueryMan"
+project_name = "vordr-4"
+run_directory = "stacks/vordr"
+file_paths = ["compose.yml"]
+linked_repo = "homelab-infra"
+extra_args = ["--remove-orphans"]
+environment = """
+TZ=[[tz]]
+VORDR_TRIVY_SERVER_URL=[[trivy_server_url]]
+"""
+
+[stack.config.pre_deploy]
+path = "."
+command = "docker network create vordr-net 2>/dev/null || true"

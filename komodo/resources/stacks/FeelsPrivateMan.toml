@@ -192,3 +192,24 @@ requires = "Redeploy"
 [[stack.config.config_files]]
 path = "../../alloy/modules/ufw.alloy"
 requires = "Redeploy"
+
+[[stack.config.config_files]]
+path = "alloy/vordr.alloy"
+requires = "Redeploy"
+
+[[stack]]
+name = "vordr-pm"
+tags = ["security"]
+after = ["proxy"]
+[stack.config]
+server = "FeelsPrivateMan"
+project_name = "vordr-pm"
+run_directory = "stacks/vordr"
+file_paths = ["compose.yml", "compose.server.yml"]
+linked_repo = "homelab-infra"
+extra_args = ["--remove-orphans"]
+environment = """
+TZ=[[tz]]
+VORDR_TRIVY_SERVER_URL=http://trivy-server:4954
+VORDR_NETWORK=proxy_default
+"""
