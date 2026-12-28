@@ -261,194 +261,100 @@
     },
     {
       "id": 5,
-      "type": "barchart",
-      "title": "Vulnerabilities by Severity",
-      "datasource": {
-        "type": "victoriametrics-metrics-datasource",
-        "uid": "victoriametrics"
-      },
-      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 6 },
-      "targets": [
-        {
-          "datasource": {
-            "type": "victoriametrics-metrics-datasource",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum by (severity) (vordr_vulnerability_count{instance=~\"$instance\"})",
-          "refId": "A",
-          "instant": true,
-          "range": false,
-          "format": "table",
-          "legendFormat": "{{severity}}"
-        }
-      ],
-      "transformations": [
-        {
-          "id": "rowsToFields",
-          "options": {
-            "mappings": [
-              { "fieldName": "severity", "handlerKey": "field.name" },
-              { "fieldName": "Value", "handlerKey": "field.value" }
-            ]
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "custom": {
-            "fillOpacity": 85,
-            "lineWidth": 1,
-            "gradientMode": "none"
-          }
-        },
-        "overrides": [
-          {
-            "matcher": { "id": "byName", "options": "CRITICAL" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#FF0000" } }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "HIGH" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#FF6600" } }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "MEDIUM" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#FFCC00" } }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "LOW" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#3366FF" } }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "UNKNOWN" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#999999" } }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "orientation": "vertical",
-        "stacking": "normal",
-        "showValue": "auto",
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        },
-        "xTickLabelRotation": 0
-      }
+      "type": "stat",
+      "title": "Critical",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 5, "x": 0, "y": 6 },
+      "targets": [{ "expr": "sum(vordr_vulnerability_count{severity=\"CRITICAL\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#FF0000" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#FF0000", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
+    },
+    {
+      "id": 20,
+      "type": "stat",
+      "title": "High",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 5, "x": 5, "y": 6 },
+      "targets": [{ "expr": "sum(vordr_vulnerability_count{severity=\"HIGH\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#FF6600" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#FF6600", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
+    },
+    {
+      "id": 21,
+      "type": "stat",
+      "title": "Medium",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 5, "x": 10, "y": 6 },
+      "targets": [{ "expr": "sum(vordr_vulnerability_count{severity=\"MEDIUM\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#FFCC00" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#FFCC00", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
+    },
+    {
+      "id": 22,
+      "type": "stat",
+      "title": "Low",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 5, "x": 15, "y": 6 },
+      "targets": [{ "expr": "sum(vordr_vulnerability_count{severity=\"LOW\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#3366FF" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#3366FF", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
+    },
+    {
+      "id": 23,
+      "type": "stat",
+      "title": "Unknown",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 6 },
+      "targets": [{ "expr": "sum(vordr_vulnerability_count{severity=\"UNKNOWN\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#999999" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#999999", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
     },
     {
       "id": 6,
-      "type": "barchart",
-      "title": "Fixable Vulnerabilities by Severity",
-      "datasource": {
-        "type": "victoriametrics-metrics-datasource",
-        "uid": "victoriametrics"
-      },
-      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 6 },
-      "targets": [
-        {
-          "datasource": {
-            "type": "victoriametrics-metrics-datasource",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum by (severity) (vordr_fixable_count{instance=~\"$instance\"})",
-          "refId": "A",
-          "instant": true,
-          "range": false,
-          "format": "table",
-          "legendFormat": "{{severity}}"
-        }
-      ],
-      "transformations": [
-        {
-          "id": "rowsToFields",
-          "options": {
-            "mappings": [
-              { "fieldName": "severity", "handlerKey": "field.name" },
-              { "fieldName": "Value", "handlerKey": "field.value" }
-            ]
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "custom": {
-            "fillOpacity": 85,
-            "lineWidth": 1,
-            "gradientMode": "none"
-          }
-        },
-        "overrides": [
-          {
-            "matcher": { "id": "byName", "options": "CRITICAL" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#FF0000" } }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "HIGH" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#FF6600" } }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "MEDIUM" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#FFCC00" } }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "LOW" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#3366FF" } }
-            ]
-          },
-          {
-            "matcher": { "id": "byName", "options": "UNKNOWN" },
-            "properties": [
-              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#999999" } }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "orientation": "vertical",
-        "stacking": "normal",
-        "showValue": "auto",
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        },
-        "xTickLabelRotation": 0
-      }
+      "type": "stat",
+      "title": "Fixable Critical",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 5, "x": 0, "y": 10 },
+      "targets": [{ "expr": "sum(vordr_fixable_count{severity=\"CRITICAL\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#FF0000" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#FF0000", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
+    },
+    {
+      "id": 24,
+      "type": "stat",
+      "title": "Fixable High",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 5, "x": 5, "y": 10 },
+      "targets": [{ "expr": "sum(vordr_fixable_count{severity=\"HIGH\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#FF6600" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#FF6600", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
+    },
+    {
+      "id": 25,
+      "type": "stat",
+      "title": "Fixable Medium",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 5, "x": 10, "y": 10 },
+      "targets": [{ "expr": "sum(vordr_fixable_count{severity=\"MEDIUM\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#FFCC00" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#FFCC00", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
+    },
+    {
+      "id": 26,
+      "type": "stat",
+      "title": "Fixable Low",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 5, "x": 15, "y": 10 },
+      "targets": [{ "expr": "sum(vordr_fixable_count{severity=\"LOW\", instance=~\"$instance\"})", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#3366FF" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#3366FF", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center" }
     },
     {
       "id": 102,
       "type": "row",
       "title": "\ud83d\udccb Per-Image",
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 15 },
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 14 },
       "panels": []
     },
     {
@@ -459,7 +365,7 @@
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
       },
-      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 16 },
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 15 },
       "targets": [
         {
           "datasource": {
@@ -669,7 +575,7 @@
       "type": "row",
       "title": "\u2699\ufe0f Operations",
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 28 },
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 27 },
       "panels": []
     },
     {
@@ -680,7 +586,7 @@
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 29 },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 28 },
       "targets": [
         {
           "datasource": {
@@ -731,7 +637,7 @@
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 29 },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 28 },
       "targets": [
         {
           "datasource": {
@@ -780,7 +686,7 @@
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 29 },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 28 },
       "targets": [
         {
           "datasource": {
