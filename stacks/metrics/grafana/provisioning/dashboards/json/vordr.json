@@ -1,5 +1,5 @@
 {
-  "title": "Vordr -- CVE Scanner",
+  "title": "Vordr · CVE Scanner",
   "uid": "vordr",
   "tags": ["vordr", "security", "cve"],
   "timezone": "browser",
@@ -54,7 +54,7 @@
     {
       "id": 1,
       "type": "stat",
-      "title": "Total Images Discovered",
+      "title": "Discovered",
       "datasource": {
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
@@ -104,7 +104,7 @@
     {
       "id": 2,
       "type": "stat",
-      "title": "Images Scanned",
+      "title": "Scanned",
       "datasource": {
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
@@ -154,7 +154,7 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Images Pending",
+      "title": "Pending",
       "datasource": {
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
@@ -204,7 +204,7 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "Images with Errors",
+      "title": "Errors",
       "datasource": {
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
