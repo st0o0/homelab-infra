@@ -1,5 +1,6 @@
 {
-  "title": "Vordr · CVE Scanner",
+  "title": "Vordr",
+  "description": "Container image CVE scanning across all hosts via Trivy.",
   "uid": "vordr",
   "tags": ["vordr", "security", "cve"],
   "timezone": "browser",
@@ -46,7 +47,7 @@
     {
       "id": 100,
       "type": "row",
-      "title": "\ud83d\udd0d Overview",
+      "title": "\ud83d\udcca Overview",
       "collapsed": false,
       "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
       "panels": []
@@ -95,7 +96,7 @@
           "fields": "",
           "values": false
         },
-        "colorMode": "background",
+        "colorMode": "value",
         "graphMode": "none",
         "textMode": "value",
         "justifyMode": "center"
@@ -145,7 +146,7 @@
           "fields": "",
           "values": false
         },
-        "colorMode": "background",
+        "colorMode": "value",
         "graphMode": "none",
         "textMode": "value",
         "justifyMode": "center"
@@ -195,7 +196,7 @@
           "fields": "",
           "values": false
         },
-        "colorMode": "background",
+        "colorMode": "value",
         "graphMode": "none",
         "textMode": "value",
         "justifyMode": "center"
@@ -245,7 +246,7 @@
           "fields": "",
           "values": false
         },
-        "colorMode": "background",
+        "colorMode": "value",
         "graphMode": "none",
         "textMode": "value",
         "justifyMode": "center"
@@ -623,7 +624,7 @@
           "fields": "",
           "values": false
         },
-        "colorMode": "background",
+        "colorMode": "value",
         "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "center"
