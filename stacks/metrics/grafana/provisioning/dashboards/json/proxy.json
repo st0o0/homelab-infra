@@ -3737,10 +3737,16 @@
           },
           "transformations": [
             {
+              "id": "extractFields",
+              "options": {
+                "source": "labels"
+              }
+            },
+            {
               "id": "organize",
               "options": {
                 "includeByName": {
-                  "_time": true,
+                  "Time": true,
                   "service": true,
                   "client_ip": true,
                   "geoip_country_name": true,
@@ -3749,7 +3755,7 @@
                   "crowdsec_duration": true
                 },
                 "indexByName": {
-                  "_time": 0,
+                  "Time": 0,
                   "service": 1,
                   "client_ip": 2,
                   "geoip_country_name": 3,
@@ -3758,7 +3764,6 @@
                   "crowdsec_duration": 6
                 },
                 "renameByName": {
-                  "_time": "Time",
                   "service": "Service",
                   "client_ip": "Client IP",
                   "geoip_country_name": "Country",
@@ -3776,8 +3781,7 @@
                 "type": "victoriametrics-logs-datasource",
                 "uid": "victorialogs"
               },
-              "expr": "{job=\"caddy\"} crowdsec_module:!\"\" | sort by (_time) desc | limit 30",
-              "format": "table"
+              "expr": "{job=\"caddy\"} crowdsec_module:!\"\" | sort by (_time) desc | limit 30"
             }
           ]
         }
