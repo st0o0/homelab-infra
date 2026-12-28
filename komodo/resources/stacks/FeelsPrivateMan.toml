@@ -198,12 +198,12 @@ path = "alloy/vordr.alloy"
 requires = "Redeploy"
 
 [[stack]]
-name = "vordr-pm"
+name = "vordr-5"
 tags = ["security"]
 after = ["proxy"]
 [stack.config]
 server = "FeelsPrivateMan"
-project_name = "vordr-pm"
+project_name = "vordr-5"
 run_directory = "stacks/vordr"
 file_paths = ["compose.yml", "compose.server.yml"]
 linked_repo = "homelab-infra"
