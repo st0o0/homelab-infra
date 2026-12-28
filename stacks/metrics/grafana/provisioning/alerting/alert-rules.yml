@@ -1631,3 +1631,92 @@ groups:
                   reducer:
                     type: last
               refId: C
+
+  - orgId: 1
+    name: vordr
+    folder: Homelab Alerts
+    interval: 1m
+    rules:
+      - uid: vordr-scan-errors
+        title: VordrScanErrors
+        condition: C
+        for: 1h
+        keep_firing_for: 10m
+        is_paused: false
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: "Vordr on {{ $labels.instance }} has {{ printf \"%.0f\" $values.A.Value }} images in error state"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: victoriametrics
+            model:
+              expr: vordr_images_errors
+              instant: true
+              refId: A
+          - refId: C
+            relativeTimeRange:
+              from: 0
+              to: 0
+            datasourceUid: "-100"
+            model:
+              type: threshold
+              expression: "A"
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
+                  operator:
+                    type: and
+                  query:
+                    params: [A]
+                  reducer:
+                    type: last
+              refId: C
+
+      - uid: vordr-scans-stale
+        title: VordrScansStale
+        condition: C
+        for: 30m
+        keep_firing_for: 10m
+        is_paused: false
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: "Vordr on {{ $labels.instance }} has not scanned in over 12 hours"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: victoriametrics
+            model:
+              expr: time() - max by (instance) (vordr_scan_timestamp_seconds)
+              instant: true
+              refId: A
+          - refId: C
+            relativeTimeRange:
+              from: 0
+              to: 0
+            datasourceUid: "-100"
+            model:
+              type: threshold
+              expression: "A"
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [43200]
+                  operator:
+                    type: and
+                  query:
+                    params: [A]
+                  reducer:
+                    type: last
+              refId: C
