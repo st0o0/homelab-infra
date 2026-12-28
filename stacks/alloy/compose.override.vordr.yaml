@@ -1,0 +1,13 @@
+services:
+  alloy:
+    volumes:
+      - ../../alloy/features/vordr.alloy:/etc/alloy/vordr.alloy
+    environment:
+      - VORDR_METRICS_TARGET=${ALLOY_VORDR_METRICS_TARGET:-vordr:9550}
+    networks:
+      - default
+      - vordr-net
+
+networks:
+  vordr-net:
+    external: true

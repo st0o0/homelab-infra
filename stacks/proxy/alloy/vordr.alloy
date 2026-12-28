@@ -1,0 +1,15 @@
+discovery.relabel "vordr" {
+  targets = [{ __address__ = "vordr:9550" }]
+
+  rule {
+    replacement  = sys.env("HOST_HOSTNAME")
+    target_label = "instance"
+  }
+}
+
+prometheus.scrape "vordr" {
+  targets         = discovery.relabel.vordr.output
+  forward_to      = [prometheus.remote_write.central.receiver]
+  scrape_interval = "30s"
+  job_name        = "vordr"
+}
