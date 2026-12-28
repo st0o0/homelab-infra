@@ -88,6 +88,14 @@
       ],
     },
     {
+      description: 'Group Vordr client and server together (must stay version-aligned)',
+      groupName: 'vordr',
+      matchPackageNames: [
+        'ghcr.io/st0o0/vordr',
+        'ghcr.io/st0o0/vordr-server',
+      ],
+    },
+    {
       groupName: 'github-actions',
       matchManagers: [
         'github-actions',
