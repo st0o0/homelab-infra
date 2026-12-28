@@ -1,5 +1,6 @@
 http:// {
 	import crowdsec
+	import crowdsec-errors
 
 	log {
 		output file /var/log/caddy/honeypot.log {

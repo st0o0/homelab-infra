@@ -11,6 +11,7 @@
 		appsec_url http://127.0.0.1:7422
 		enable_caddy_metrics
 		metrics_interval 15m
+		enable_caddy_error
 	}
 
 	metrics {
@@ -121,6 +122,19 @@
 	}
 }
 
+(crowdsec-errors) {
+	handle_errors {
+		@crowdsec expression `{http.vars.crowdsec.module} != ""`
+		handle @crowdsec {
+			log_append crowdsec_module {http.vars.crowdsec.module}
+			log_append crowdsec_remediation {http.vars.crowdsec.remediation}
+			log_append crowdsec_origin {http.vars.crowdsec.origin}
+			log_append crowdsec_duration {http.vars.crowdsec.duration}
+			respond 403
+		}
+	}
+}
+
 (appsec) {
 	# Large multipart uploads (Immich app backup) cannot be processed by AppSec and fail closed with a 403.
 	# Skip AppSec only for this one route; the bouncer ban lookup still applies.
@@ -178,6 +192,7 @@
 (defaults) {
 	import crowdsec
 	import appsec
+	import crowdsec-errors
 	import block-bots
 	handle /robots.txt {
 		header Content-Type "text/plain"

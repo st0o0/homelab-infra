@@ -55,6 +55,29 @@ declare "caddy" {
       }
     }
 
+    stage.match {
+      selector = "{job=\"caddy\"} |= \"crowdsec_module\""
+      pipeline_name = "crowdsec_vars"
+
+      stage.json {
+        expressions = {
+          crowdsec_module       = "crowdsec_module",
+          crowdsec_remediation  = "crowdsec_remediation",
+          crowdsec_origin       = "crowdsec_origin",
+          crowdsec_duration     = "crowdsec_duration",
+        }
+      }
+
+      stage.labels {
+        values = {
+          crowdsec_module       = "",
+          crowdsec_remediation  = "",
+          crowdsec_origin       = "",
+          crowdsec_duration     = "",
+        }
+      }
+    }
+
     stage.template {
       source   = "uri"
       template = "{{ regexReplaceAll \"[?].*\" .uri \"\" }}"
@@ -93,7 +116,7 @@ declare "caddy" {
 
     stage.template {
       source   = "formatted"
-      template = "{{ .method }} {{ .status }} {{ .duration }}s {{ .domain }} {{ .uri }}"
+      template = "{{ .method }} {{ .status }} {{ .duration }}s {{ .domain }} {{ .uri }}{{ if .crowdsec_module }} [{{ .crowdsec_origin }}]{{ end }}"
     }
 
     stage.output {

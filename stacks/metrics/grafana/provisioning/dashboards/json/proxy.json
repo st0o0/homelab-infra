@@ -3613,6 +3613,173 @@
               "legendFormat": "{{ip_type}}"
             }
           ]
+        },
+        {
+          "id": 425,
+          "type": "bargauge",
+          "title": "Blocks by Service",
+          "gridPos": {
+            "x": 0,
+            "y": 60,
+            "w": 12,
+            "h": 8
+          },
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "options": {
+            "displayMode": "gradient",
+            "minVizHeight": 10,
+            "minVizWidth": 0,
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": ["lastNotNull"],
+              "fields": "",
+              "values": true
+            },
+            "showUnfilled": true,
+            "valueMode": "color"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "continuous-GrYlRd"
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "transformations": [
+            {
+              "id": "renameByRegex",
+              "options": {
+                "regex": ".*=\"(.+)\".*",
+                "renamePattern": "$1"
+              }
+            }
+          ],
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "victorialogs"
+              },
+              "expr": "{job=\"caddy\"} crowdsec_module:!\"\" | stats by (service) count() as blocks | sort by (blocks) desc | limit 10",
+              "queryType": "stats"
+            }
+          ]
+        },
+        {
+          "id": 426,
+          "type": "table",
+          "title": "Recent Bouncer Blocks",
+          "gridPos": {
+            "x": 12,
+            "y": 60,
+            "w": 12,
+            "h": 8
+          },
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "victorialogs"
+          },
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": ["sum"],
+              "show": false
+            },
+            "showHeader": true,
+            "sortBy": [
+              {
+                "desc": true,
+                "displayName": "Time"
+              }
+            ]
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "left",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              },
+              "unit": "short"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "client_ip"
+                },
+                "properties": [
+                  {
+                    "id": "links",
+                    "value": [
+                      {
+                        "title": "Investigate IP",
+                        "url": "/d/ip-investigation?var-ip=${__value.text}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "transformations": [
+            {
+              "id": "organize",
+              "options": {
+                "includeByName": {
+                  "_time": true,
+                  "service": true,
+                  "client_ip": true,
+                  "geoip_country_name": true,
+                  "crowdsec_origin": true,
+                  "crowdsec_remediation": true,
+                  "crowdsec_duration": true
+                },
+                "indexByName": {
+                  "_time": 0,
+                  "service": 1,
+                  "client_ip": 2,
+                  "geoip_country_name": 3,
+                  "crowdsec_origin": 4,
+                  "crowdsec_remediation": 5,
+                  "crowdsec_duration": 6
+                },
+                "renameByName": {
+                  "_time": "Time",
+                  "service": "Service",
+                  "client_ip": "Client IP",
+                  "geoip_country_name": "Country",
+                  "crowdsec_origin": "Origin",
+                  "crowdsec_remediation": "Action",
+                  "crowdsec_duration": "Ban Duration"
+                }
+              }
+            }
+          ],
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "victoriametrics-logs-datasource",
+                "uid": "victorialogs"
+              },
+              "expr": "{job=\"caddy\"} crowdsec_module:!\"\" | sort by (_time) desc | limit 30",
+              "format": "table"
+            }
+          ]
         }
       ],
       "id": 400
