@@ -1,0 +1,48 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  vordr:
+    image: ghcr.io/st0o0/vordr:0.2.0@sha256:ec5dbefaced35c4977a681ad5086e05f7c0b80a304090c9a87e4046dac318701
+    container_name: vordr
+    restart: always
+    logging: *default-logging
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - vordr-cache:/var/cache/trivy
+    environment:
+      - VORDR_TRIVY_SERVER_URL=${VORDR_TRIVY_SERVER_URL:-}
+      - VORDR_TRIVY_TIMEOUT=${VORDR_TRIVY_TIMEOUT:-5m}
+      - VORDR_SCAN_INTERVAL=${VORDR_SCAN_INTERVAL:-6h}
+      - VORDR_SCAN_WORKERS=${VORDR_SCAN_WORKERS:-2}
+      - VORDR_SCAN_STAGGER=${VORDR_SCAN_STAGGER:-30s}
+      - VORDR_LOG_LEVEL=${VORDR_LOG_LEVEL:-info}
+      - VORDR_LOG_FORMAT=${VORDR_LOG_FORMAT:-text}
+      - VORDR_EXCLUDE_IMAGES=${VORDR_EXCLUDE_IMAGES:-}
+      - TRIVY_CACHE_DIR=/var/cache/trivy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:9550/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 256M
+    networks:
+      - default
+      - vordr-net
+
+volumes:
+  vordr-cache:
+
+networks:
+  vordr-net:
+    name: ${VORDR_NETWORK:-vordr-net}
+    external: true

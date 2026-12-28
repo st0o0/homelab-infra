@@ -1,0 +1,34 @@
+services:
+  trivy-server:
+    image: ghcr.io/st0o0/vordr-server:0.2.0@sha256:b600107cc5de92d50257a4a7a59f288f67ebf8066d3c8b0bc30dac40611168c6
+    container_name: trivy-server
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    volumes:
+      - trivy-cache:/var/cache/trivy
+    ports:
+      - "${TRIVY_SERVER_BIND:-127.0.0.1}:4954:4954"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:4954/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10m
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+        reservations:
+          memory: 256M
+
+  vordr:
+    depends_on:
+      trivy-server:
+        condition: service_healthy
+
+volumes:
+  trivy-cache:
