@@ -6,3 +6,8 @@ useDefault = true
     '''.*\.sops\.ya?ml$''',
     '''.*\.sops\.toml$''',
   ]
+  regexTarget = "line"
+  regexes = [
+    '''\[\[.+\]\]''',
+    '''changeme''',
+  ]
