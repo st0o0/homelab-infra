@@ -49,7 +49,7 @@ services:
       resources:
         limits:
           cpus: 2
-          memory: 1GB
+          memory: 2GB
 
 networks:
   media:
