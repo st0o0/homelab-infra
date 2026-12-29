@@ -1,0 +1,54 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  minuspod:
+    image: ttlequals0/minuspod:2.101.4-cpu@sha256:57f044e4f9b813eb4122b743167f978dd073bce52b523df1eec838637a09e51a
+    container_name: minuspod
+    restart: always
+    logging: *default-logging
+    ports:
+      - "${MINUSPOD_PORT:?MINUSPOD_PORT is required}:8000"
+    environment:
+      - TZ=${TZ:-Europe/Berlin}
+      - APP_UID=${PUID:-1000}
+      - APP_GID=${PGID:-1000}
+      - LLM_PROVIDER=none
+      - WHISPER_BACKEND=none
+      - MINUSPOD_REQUIRE_AUTH=false
+      - FEED_AUTH_ENABLED=true
+      - LOG_LEVEL=${MINUSPOD_LOG_LEVEL:-INFO}
+    volumes:
+      - ${MINUSPOD_PATH_DATA:?MINUSPOD_PATH_DATA is required}:/app/data
+    networks:
+      - media
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    stop_grace_period: 360s
+    deploy:
+      resources:
+        limits:
+          cpus: 2
+          memory: 1GB
+
+networks:
+  media:
+    name: media-net
+    external: true

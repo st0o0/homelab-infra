@@ -597,3 +597,25 @@ VORDR_TRIVY_SERVER_URL=[[trivy_server_url]]
 [stack.config.pre_deploy]
 path = "."
 command = "docker network create vordr-net 2>/dev/null || true"
+
+[[stack]]
+name = "minuspod-1"
+tags = ["media"]
+after = ["media-1"]
+[stack.config]
+server = "FeelsStrongMan"
+run_directory = "stacks/minuspod"
+file_paths = ["compose.yml"]
+linked_repo = "homelab-infra"
+extra_args = ["--remove-orphans"]
+environment = """
+TZ=[[tz]]
+PUID=[[puid]]
+PGID=[[pgid]]
+MINUSPOD_PORT=8900
+MINUSPOD_PATH_DATA=/docker/minuspod/data
+"""
+
+[stack.config.pre_deploy]
+path = "."
+command = "docker network create media-net 2>/dev/null || true"
