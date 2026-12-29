@@ -614,6 +614,7 @@ PUID=[[puid]]
 PGID=[[pgid]]
 MINUSPOD_PORT=8900
 MINUSPOD_PATH_DATA=/docker/minuspod/data
+MINUSPOD_WHISPER_API_KEY=[[FeelsStrongMan_minuspod_whisper_api_key]]
 """
 
 [stack.config.pre_deploy]
