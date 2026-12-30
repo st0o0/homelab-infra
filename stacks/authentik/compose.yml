@@ -200,9 +200,9 @@ services:
       resources:
         limits:
           cpus: 0.5
-          memory: 1536M
+          memory: 768M
         reservations:
-          memory: 512M
+          memory: 256M
 
 networks:
   authentik-net:
