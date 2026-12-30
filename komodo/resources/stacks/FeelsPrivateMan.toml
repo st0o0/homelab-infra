@@ -212,5 +212,5 @@ environment = """
 TZ=[[tz]]
 VORDR_TRIVY_SERVER_URL=http://trivy-server:4954
 VORDR_NETWORK=proxy_default
-VORDR_EXCLUDE_IMAGES=proxy-caddy
+VORDR_EXCLUDE_IMAGES=proxy-caddy,sha256
 """

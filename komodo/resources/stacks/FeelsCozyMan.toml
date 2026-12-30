@@ -229,6 +229,7 @@ extra_args = ["--remove-orphans"]
 environment = """
 TZ=[[tz]]
 VORDR_TRIVY_SERVER_URL=[[trivy_server_url]]
+VORDR_TRIVY_TIMEOUT=10m
 """
 
 [stack.config.pre_deploy]
