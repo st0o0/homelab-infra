@@ -189,6 +189,10 @@ path = "blueprints/15-consent-authorization.yaml"
 requires = "Redeploy"
 
 [[stack.config.config_files]]
+path = "blueprints/15-email-verification.yaml"
+requires = "Redeploy"
+
+[[stack.config.config_files]]
 path = "blueprints/15-geoip-policy.yaml"
 requires = "Redeploy"
 

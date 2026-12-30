@@ -53,6 +53,34 @@ entries:
       negate: false
       timeout: 30
 
+  # Email verification after user creation
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf flow
+      order: 35
+    attrs:
+      stage: !Find [authentik_stages_email.emailstage, [name, enrollment-email-verification]]
+
+  - model: authentik_flows.flowstagebinding
+    id: enrollment-verified-write-binding
+    identifiers:
+      target: !KeyOf flow
+      order: 36
+    attrs:
+      stage: !Find [authentik_stages_user_write.userwritestage, [name, write-email-verified]]
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf enrollment-verified-write-binding
+      order: 0
+    attrs:
+      policy: !Find [authentik_policies_expression.expressionpolicy, [name, mark-email-verified]]
+      enabled: true
+      negate: false
+      timeout: 30
+
   - model: authentik_flows.flowstagebinding
     identifiers:
       target: !KeyOf flow
