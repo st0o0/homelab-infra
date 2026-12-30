@@ -62,35 +62,29 @@ entries:
       stage: !Find [authentik_stages_email.emailstage, [name, enrollment-email-verification]]
 
   - model: authentik_flows.flowstagebinding
-    id: enrollment-verified-write-binding
-    identifiers:
-      target: !KeyOf flow
-      order: 36
-    attrs:
-      stage: !Find [authentik_stages_user_write.userwritestage, [name, write-email-verified]]
-      evaluate_on_plan: false
-      re_evaluate_policies: true
-
-  - model: authentik_policies.policybinding
-    identifiers:
-      target: !KeyOf enrollment-verified-write-binding
-      order: 0
-    attrs:
-      policy: !Find [authentik_policies_expression.expressionpolicy, [name, mark-email-verified]]
-      enabled: true
-      negate: false
-      timeout: 30
-
-  - model: authentik_flows.flowstagebinding
     identifiers:
       target: !KeyOf flow
       order: 40
     attrs:
       stage: !Find [authentik_stages_authenticator_webauthn.authenticatorwebauthnstage, [name, mfa-webauthn-setup]]
 
+  # Login stage with policy to record verified email address
   - model: authentik_flows.flowstagebinding
+    id: enrollment-login-binding
     identifiers:
       target: !KeyOf flow
       order: 50
     attrs:
       stage: !Find [authentik_stages_user_login.userloginstage, [name, enrollment-login]]
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf enrollment-login-binding
+      order: 0
+    attrs:
+      policy: !Find [authentik_policies_expression.expressionpolicy, [name, record-email-verified]]
+      enabled: true
+      negate: false
+      timeout: 30

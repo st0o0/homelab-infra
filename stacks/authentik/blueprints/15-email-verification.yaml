@@ -5,6 +5,23 @@ metadata:
     blueprints.goauthentik.io/instantiate: "true"
 
 entries:
+  # Custom email scope mapping (per official docs since 2025.10)
+  # Compares current email with the verified address stored in user attributes.
+  # If the user changes their email, verification resets automatically.
+  - model: authentik_providers_oauth2.scopemapping
+    identifiers:
+      name: "Email (verified)"
+    attrs:
+      scope_name: email
+      description: "Email with verification based on confirmed address"
+      expression: |
+        email = request.user.email
+        verified_address = request.user.attributes.get("email_verified_address")
+        return {
+            "email": email,
+            "email_verified": bool(email and verified_address == email),
+        }
+
   # Email stage for enrollment verification
   - model: authentik_stages_email.emailstage
     identifiers:
@@ -27,25 +44,27 @@ entries:
       subject: "Re-verify your email address"
       activate_user_on_success: false
 
-  # Expression policy: inject email_verified into prompt_data for user_write
+  # Expression policy: record verified email address (per official docs)
+  # Uses is_restored to confirm the email link was actually clicked.
+  # Stores the verified address so the scope mapping can compare it.
   - model: authentik_policies_expression.expressionpolicy
     identifiers:
-      name: mark-email-verified
+      name: record-email-verified
     attrs:
       expression: |
-        prompt_data = request.context.get("prompt_data", {})
-        attrs = prompt_data.get("attributes", {})
-        attrs["email_verified"] = True
-        prompt_data["attributes"] = attrs
-        request.context["prompt_data"] = prompt_data
+        user = request.context.get("pending_user") or request.user
+        token = request.context.get("is_restored")
+        if user and user.pk and user.email and token and token.user_id == user.pk:
+            user.attributes["email_verified_address"] = user.email
+            user.save(update_fields=["attributes"])
         return True
 
-  # User write stage for persisting email_verified attribute
-  - model: authentik_stages_user_write.userwritestage
+  # Login stage for re-verify flow (carries the expression policy)
+  - model: authentik_stages_user_login.userloginstage
     identifiers:
-      name: write-email-verified
+      name: reverify-login
     attrs:
-      user_creation_mode: never_create
+      session_duration: seconds=0
 
   # Re-verify flow
   - model: authentik_flows.flow
@@ -65,23 +84,23 @@ entries:
     attrs:
       stage: !Find [authentik_stages_email.emailstage, [name, reverify-email]]
 
-  # Re-verify: mark email as verified (with expression policy)
+  # Re-verify: login stage with policy to record verified address
   - model: authentik_flows.flowstagebinding
-    id: reverify-write-binding
+    id: reverify-login-binding
     identifiers:
       target: !KeyOf reverify-flow
       order: 20
     attrs:
-      stage: !Find [authentik_stages_user_write.userwritestage, [name, write-email-verified]]
+      stage: !Find [authentik_stages_user_login.userloginstage, [name, reverify-login]]
       evaluate_on_plan: false
       re_evaluate_policies: true
 
   - model: authentik_policies.policybinding
     identifiers:
-      target: !KeyOf reverify-write-binding
+      target: !KeyOf reverify-login-binding
       order: 0
     attrs:
-      policy: !Find [authentik_policies_expression.expressionpolicy, [name, mark-email-verified]]
+      policy: !Find [authentik_policies_expression.expressionpolicy, [name, record-email-verified]]
       enabled: true
       negate: false
       timeout: 30
