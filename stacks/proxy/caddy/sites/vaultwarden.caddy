@@ -25,7 +25,7 @@
 	}
 	route {
 		import ratelimit-strict vaultwarden
-		# import authentik
+		import authentik
 		import proxy {$CADDY_TARGET_VAULTWARDEN}
 	}
 }
