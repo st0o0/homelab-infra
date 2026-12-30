@@ -27,6 +27,7 @@ services:
       - SSO_AUTHORITY=${VW_SSO_AUTHORITY:-}
       - SSO_CLIENT_ID=${VW_SSO_CLIENT_ID:-}
       - SSO_CLIENT_SECRET=${VW_SSO_CLIENT_SECRET:-}
+      - SSO_SCOPES=${VW_SSO_SCOPES:-openid profile email offline_access}
       # SMTP
       - SMTP_HOST=${VW_SMTP_HOST:-}
       - SMTP_PORT=${VW_SMTP_PORT:-587}
