@@ -8,7 +8,7 @@
   "graphTooltip": 1,
   "refresh": "30s",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "time": {
     "from": "now-6h",
     "to": "now"
@@ -40,6 +40,59 @@
         "refresh": 2,
         "regex": "",
         "sort": 1
+      },
+      {
+        "name": "vuln_id",
+        "label": "Vulnerability ID",
+        "description": "Substring of a vulnerability ID, e.g. CVE-2026-1234",
+        "type": "textbox",
+        "query": "",
+        "current": { "selected": false, "text": "", "value": "" },
+        "options": [{ "selected": true, "text": "", "value": "" }],
+        "hide": 0
+      },
+      {
+        "name": "package",
+        "label": "Package",
+        "description": "Substring of a package name, e.g. openssl",
+        "type": "textbox",
+        "query": "",
+        "current": { "selected": false, "text": "", "value": "" },
+        "options": [{ "selected": true, "text": "", "value": "" }],
+        "hide": 0
+      },
+      {
+        "name": "severity",
+        "label": "Severity",
+        "type": "custom",
+        "query": "CRITICAL,HIGH,MEDIUM,LOW,UNKNOWN",
+        "current": { "selected": true, "text": ["CRITICAL"], "value": ["CRITICAL"] },
+        "options": [
+          { "selected": false, "text": "All", "value": "$__all" },
+          { "selected": true, "text": "CRITICAL", "value": "CRITICAL" },
+          { "selected": false, "text": "HIGH", "value": "HIGH" },
+          { "selected": false, "text": "MEDIUM", "value": "MEDIUM" },
+          { "selected": false, "text": "LOW", "value": "LOW" },
+          { "selected": false, "text": "UNKNOWN", "value": "UNKNOWN" }
+        ],
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "hide": 0
+      },
+      {
+        "name": "fixable",
+        "label": "Fix",
+        "type": "custom",
+        "query": "All : .*,Fixable only : .+",
+        "current": { "selected": true, "text": "All", "value": ".*" },
+        "options": [
+          { "selected": true, "text": "All", "value": ".*" },
+          { "selected": false, "text": "Fixable only", "value": ".+" }
+        ],
+        "includeAll": false,
+        "multi": false,
+        "hide": 0
       }
     ]
   },
@@ -572,11 +625,137 @@
       }
     },
     {
+      "id": 104,
+      "type": "row",
+      "title": "\ud83d\udd0e CVE Search",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 27 },
+      "panels": []
+    },
+    {
+      "id": 16,
+      "type": "stat",
+      "title": "Matching Findings",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 8, "x": 0, "y": 28 },
+      "targets": [{ "expr": "count(max by (instance, image, tag, vuln_id, package, installed_version, fixed_version, severity) (vordr_vulnerability_info{instance=~\"$instance\", vuln_id=~`(?i).*${vuln_id:regex}.*`, package=~`(?i).*${package:regex}.*`, severity=~\"${severity:pipe}\", fixed_version=~\"${fixable:raw}\"}))", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#3366FF" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#3366FF", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+    {
+      "id": 17,
+      "type": "stat",
+      "title": "Affected Images",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 8, "x": 8, "y": 28 },
+      "targets": [{ "expr": "count(count by (image, tag) (vordr_vulnerability_info{instance=~\"$instance\", vuln_id=~`(?i).*${vuln_id:regex}.*`, package=~`(?i).*${package:regex}.*`, severity=~\"${severity:pipe}\", fixed_version=~\"${fixable:raw}\"}))", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#3366FF" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#3366FF", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+    {
+      "id": 18,
+      "type": "stat",
+      "title": "Affected Hosts",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 4, "w": 8, "x": 16, "y": 28 },
+      "targets": [{ "expr": "count(count by (instance) (vordr_vulnerability_info{instance=~\"$instance\", vuln_id=~`(?i).*${vuln_id:regex}.*`, package=~`(?i).*${package:regex}.*`, severity=~\"${severity:pipe}\", fixed_version=~\"${fixable:raw}\"}))", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 0, "noValue": "0", "color": { "mode": "fixed", "fixedColor": "#3366FF" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "#3366FF", "value": null }] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+    {
+      "id": 19,
+      "type": "table",
+      "title": "Findings",
+      "description": "Needs VORDR_VULN_INFO_METRICS=true on the scraped Vordr instances. Both text fields match substrings and ignore case.",
+      "datasource": { "type": "victoriametrics-metrics-datasource", "uid": "victoriametrics" },
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 32 },
+      "targets": [
+        {
+          "datasource": {
+            "type": "victoriametrics-metrics-datasource",
+            "uid": "victoriametrics"
+          },
+          "expr": "max by (instance, image, tag, vuln_id, package, installed_version, fixed_version, severity) (vordr_vulnerability_info{instance=~\"$instance\", vuln_id=~`(?i).*${vuln_id:regex}.*`, package=~`(?i).*${package:regex}.*`, severity=~\"${severity:pipe}\", fixed_version=~\"${fixable:raw}\"})",
+          "refId": "A",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true
+            },
+            "indexByName": {
+              "vuln_id": 0,
+              "severity": 1,
+              "package": 2,
+              "installed_version": 3,
+              "fixed_version": 4,
+              "instance": 5,
+              "image": 6,
+              "tag": 7
+            },
+            "renameByName": {
+              "vuln_id": "Vulnerability ID",
+              "severity": "Severity",
+              "package": "Package",
+              "installed_version": "Installed",
+              "fixed_version": "Fixed in",
+              "instance": "Instance",
+              "image": "Image",
+              "tag": "Tag"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "auto", "filterable": true }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Severity" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "CRITICAL": { "color": "#FF0000", "index": 0 },
+                      "HIGH": { "color": "#FF6600", "index": 1 },
+                      "MEDIUM": { "color": "#FFCC00", "index": 2 },
+                      "LOW": { "color": "#3366FF", "index": 3 },
+                      "UNKNOWN": { "color": "#999999", "index": 4 }
+                    }
+                  }
+                ]
+              },
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": { "show": false },
+        "sortBy": [
+          { "displayName": "Vulnerability ID", "desc": true }
+        ]
+      }
+    },
+    {
       "id": 103,
       "type": "row",
       "title": "\u2699\ufe0f Operations",
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 27 },
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 44 },
       "panels": []
     },
     {
@@ -587,7 +766,7 @@
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 28 },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 45 },
       "targets": [
         {
           "datasource": {
@@ -638,7 +817,7 @@
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 28 },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 45 },
       "targets": [
         {
           "datasource": {
@@ -687,7 +866,7 @@
         "type": "victoriametrics-metrics-datasource",
         "uid": "victoriametrics"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 28 },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 45 },
       "targets": [
         {
           "datasource": {

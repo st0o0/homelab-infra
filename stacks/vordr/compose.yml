@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   vordr:
-    image: ghcr.io/st0o0/vordr:0.2.0@sha256:ec5dbefaced35c4977a681ad5086e05f7c0b80a304090c9a87e4046dac318701
+    image: ghcr.io/st0o0/vordr:0.2.1@sha256:1ae8dccffc22cbd6273d01dbf62c93aefc6ca2ea64969fc02d1cafe814444459
     container_name: vordr
     restart: always
     logging: *default-logging
@@ -22,6 +22,7 @@ services:
       - VORDR_LOG_LEVEL=${VORDR_LOG_LEVEL:-info}
       - VORDR_LOG_FORMAT=${VORDR_LOG_FORMAT:-text}
       - VORDR_EXCLUDE_IMAGES=${VORDR_EXCLUDE_IMAGES:-}
+      - VORDR_VULN_INFO_METRICS=${VORDR_VULN_INFO_METRICS:-true}
       - TRIVY_CACHE_DIR=/var/cache/trivy
     healthcheck:
       test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:9550/healthz"]
