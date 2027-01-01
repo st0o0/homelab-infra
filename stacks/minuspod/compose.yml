@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   minuspod:
-    image: ttlequals0/minuspod:2.107.1-cpu@sha256:d116d6eb24c9fa54def10009cc111bfeaf66c4d9c7782966d05b19662b3cf0e1
+    image: ttlequals0/minuspod:2.107.5-cpu@sha256:e326c051b6d1272e83d297b3da1c76f923f9cea7d2e2d52ddc22c98a541135a2
     container_name: minuspod
     restart: always
     logging: *default-logging
