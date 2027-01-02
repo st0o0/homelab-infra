@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   vordr:
-    image: ghcr.io/st0o0/vordr:0.2.1@sha256:1ae8dccffc22cbd6273d01dbf62c93aefc6ca2ea64969fc02d1cafe814444459
+    image: ghcr.io/st0o0/vordr:0.2.2@sha256:1b243869537b52cc1c72aeb5334701509558ac4d200895308336c00bd36e523c
     container_name: vordr
     restart: always
     logging: *default-logging
