@@ -1,6 +1,6 @@
 services:
   trivy-server:
-    image: ghcr.io/st0o0/vordr-server:0.2.1@sha256:1984e67acebaacd8fc9227aa752b2a4ff2c0f57b306bae0199e110af604bf5d9
+    image: ghcr.io/st0o0/vordr-server:0.2.2@sha256:da71fb30fa3122c58e9941fd5c2314dd26a15c98f1abcc4ddda6d2d9aef26d81
     container_name: trivy-server
     restart: always
     logging:
